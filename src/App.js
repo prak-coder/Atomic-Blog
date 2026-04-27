@@ -44,21 +44,21 @@ function App() {
   );
 
   return (
-    <section>
-      <PostContext.Provider
-        value={{
-          posts,
-          setPosts,
-          searchedPosts,
-          onhandleAddPost: handleAddPost,
-          onhandleClearPosts: handleClearPosts,
-          setIsFakeDark,
-          onAddPost: handleAddPost,
-          onClearPosts: handleClearPosts,
-          searchQuery,
-          setSearchQuery,
-        }}
-      >
+    <PostContext.Provider
+      value={{
+        posts: searchedPosts,
+        onClearPosts: handleClearPosts,
+        onAddPost: handleAddPost,
+        searchQuery,
+        setSearchQuery,
+        // setPosts,
+        searchedPosts,
+        // onhandleAddPost: handleAddPost,
+        // onhandleClearPosts: handleClearPosts,
+        // setIsFakeDark,
+      }}
+    >
+      <section>
         <button
           onClick={() => setIsFakeDark((isFakeDark) => !isFakeDark)}
           className="btn-fake-dark-mode"
@@ -70,8 +70,8 @@ function App() {
         <Main />
         <Archive />
         <Footer />
-      </PostContext.Provider>
-    </section>
+      </section>
+    </PostContext.Provider>
   );
 }
 
@@ -103,16 +103,15 @@ function SearchPosts() {
 }
 
 function Results() {
-  const { searchedPosts } = useContext(PostContext);
-  return <p>🚀 {searchedPosts.length} atomic posts found</p>;
+  const { posts } = useContext(PostContext);
+  return <p>🚀 {posts.length} atomic posts found</p>;
 }
 
 function Main() {
-  const { searchedPosts, onAddPost } = useContext(PostContext);
   return (
     <main>
-      <FormAddPost onAddPost={onAddPost} />
-      <Posts searchedPosts={searchedPosts} />
+      <FormAddPost />
+      <Posts />
     </main>
   );
 }
@@ -125,7 +124,8 @@ function Posts() {
   );
 }
 
-function FormAddPost({ onAddPost }) {
+function FormAddPost() {
+  const { onAddPost } = useContext(PostContext);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
 
@@ -155,10 +155,10 @@ function FormAddPost({ onAddPost }) {
 }
 
 function List() {
-  const { searchedPosts } = useContext(PostContext);
+  const { posts } = useContext(PostContext);
   return (
     <ul>
-      {searchedPosts.map((post, i) => (
+      {posts.map((post, i) => (
         <li key={i}>
           <h3>{post.title}</h3>
           <p>{post.body}</p>
